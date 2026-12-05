@@ -51,5 +51,9 @@
     "design-tokens"
   ],
   "jsdelivr": "dist/backdrop.min.css",
-  "unpkg": "dist/backdrop.min.css"
+  "unpkg": "dist/backdrop.min.css",
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  }
 }
