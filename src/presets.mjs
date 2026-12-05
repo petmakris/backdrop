@@ -26,13 +26,25 @@ export const LOOKS = {
   slate: {
     about: "Cool grey. wp dashboard, traces, Atlas reports.",
     top: "#DCE1E8", mid: "#BCC4CF", foot: "#AEB7C3", ink: "dark", strength: "medium",
-    ...LIGHT_CARD, dark: "slate-night",
+    ...LIGHT_CARD, dark: "dusk",
   },
   "slate-night": {
-    about: "slate in the dark.",
+    about: "slate in deep dark.",
     top: "#232736", mid: "#0D0E13", foot: "#07080B", ink: "light", strength: "medium",
     card: "#171A22", cardPaper: "#1D2029", cardLine: "#2A2E3A", edge: "#2E3342",
     shadow: "0 1px 2px rgba(0, 0, 0, .5), 0 8px 18px rgba(0, 0, 0, .45)", on: "#B4B9C6", onFaint: "#9CA2B1",
+  },
+  dusk: {
+    about: "slate in the dark, as light as graphite. slate's dark partner.",
+    top: "#4A5263", mid: "#2F3542", foot: "#232833", ink: "light", strength: "medium",
+    card: "#3A4150", cardPaper: "#333948", cardLine: "#4E5668", edge: "#4E5668",
+    shadow: "0 1px 2px rgba(0, 0, 0, .35), 0 8px 18px rgba(0, 0, 0, .3)", on: "#D3D8E0", onFaint: "#B6BCC7",
+  },
+  storm: {
+    about: "A lighter dusk.",
+    top: "#6A7385", mid: "#4A5262", foot: "#3C4352", ink: "light", strength: "medium",
+    card: "#565F70", cardPaper: "#4F5868", cardLine: "#6C7588", edge: "#6C7588",
+    shadow: "0 1px 2px rgba(0, 0, 0, .3), 0 8px 18px rgba(0, 0, 0, .25)", on: "#E6EAF0", onFaint: "#CDD3DC",
   },
   mist: {
     about: "Pale grey. Mealy app.",
