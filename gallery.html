@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@petmakris/backdrop: every look</title>
+<link rel="stylesheet" href="dist/backdrop.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color: #1A2230; }
+  header { padding: 40px 48px 8px; }
+  h1 { font-size: 28px; font-weight: 650; margin: 0 0 4px; letter-spacing: -.01em; }
+  h2 { font-size: 16px; font-weight: 650; margin: 36px 48px 12px; }
+  .lede { margin: 0; font-size: 15px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 20px; padding: 0 48px; }
+  .look { height: 230px; border-radius: 14px; border: 1px solid rgba(15, 29, 48, .18); padding: 22px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+  .look .name { font-size: 20px; font-weight: 650; }
+  .look .about { font-size: 13px; }
+  .look .bd-card { padding: 12px 14px; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; color: var(--bd-on); }
+  .look .bd-card b { color: inherit; font-weight: 600; }
+  code { font: 12.5px/1.5 "JetBrains Mono", ui-monospace, Menlo, monospace; }
+  .look .bd-card code { color: var(--bd-on); }
+  .chip { font-size: 12px; padding: 2px 8px; border-radius: 99px; background: var(--bd-card-paper); color: var(--bd-on); }
+  .strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; padding: 0 48px; }
+  .strip .look { height: 150px; }
+  .use { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 20px; padding: 0 48px 56px; }
+  .use .bd-card { padding: 16px 18px; }
+  .use h3 { font-size: 14px; font-weight: 650; margin: 0 0 8px; color: #1A2230; }
+  .use pre { margin: 0; white-space: pre-wrap; word-break: break-all; color: #1A2230; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 0 48px; }
+  @media (max-width: 760px) { header, h2 { padding-left: 16px; margin-left: 16px; } header { padding: 24px 16px 4px; } h2 { margin-left: 16px; } .grid, .strip, .use, .pair { padding-left: 16px; padding-right: 16px; } .strip { grid-template-columns: repeat(2, 1fr); } .pair { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="bd bd-scroll">
+<header>
+  <h1>@petmakris/backdrop</h1>
+  <p class="lede bd-on">Light from above and a fine grain. One class per look, one more for the grain's weight.</p>
+</header>
+
+<h2>Looks</h2>
+<div class="grid" id="looks"></div>
+
+<h2>Strength over any look</h2>
+<div class="strip" id="strengths"></div>
+
+<h2>Follows the dark scheme with bd-themed</h2>
+<div class="pair" id="pairs"></div>
+
+<h2>Use it</h2>
+<div class="use">
+  <div class="bd-card"><h3>An app that is always running</h3><pre><code>npm i @petmakris/backdrop
+
+import "@petmakris/backdrop/backdrop.css";
+&lt;body class="bd bd-mist bd-themed"&gt;</code></pre></div>
+  <div class="bd-card"><h3>A single file, pinned when it is made</h3><pre><code>&lt;!-- @petmakris/backdrop@0.1.0 --&gt;
+&lt;style&gt;…backdrop.min.css inlined…&lt;/style&gt;
+or
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@petmakris/backdrop@0.1.0/dist/backdrop.min.css"&gt;</code></pre></div>
+  <div class="bd-card"><h3>Code and phones</h3><pre><code>import { background, nativeGround } from "@petmakris/backdrop";
+
+style={{ background: background("slate") }}
+style={nativeGround("mist")}   // React Native</code></pre></div>
+</div>
+
+<script type="module">
+  import { LOOKS, STRENGTHS } from "./dist/index.js";
+  const $ = (id) => document.getElementById(id);
+  const card = (l, cls) => `<div class="bd-card"><code>${cls}</code><span class="chip">${l.strength}</span></div>`;
+  $("looks").innerHTML = Object.entries(LOOKS).map(([n, l]) =>
+    `<div class="look bd-${n} bd-scroll"><div><div class="name bd-on">${n}</div><div class="about bd-on-faint">${l.about}</div></div>${card(l, `bd-${n}`)}</div>`).join("");
+  $("strengths").innerHTML = ["plain", ...Object.keys(STRENGTHS)].map((s) =>
+    `<div class="look bd-slate bd-${s} bd-scroll"><div class="name bd-on">${s}</div><code class="bd-on-faint">bd-${s}</code></div>`).join("");
+  $("pairs").innerHTML = Object.entries(LOOKS).filter(([, l]) => l.dark).slice(0, 1).concat([["frost", LOOKS.frost]]).map(([n, l]) =>
+    `<div class="look bd-${n} bd-scroll"><div class="name bd-on">${n}</div><code class="bd-on-faint">light page</code></div>`
+    + `<div class="look bd-${l.dark} bd-scroll"><div class="name bd-on">${l.dark}</div><code class="bd-on-faint">dark page, same classes</code></div>`).join("");
+</script>
+</body>
+</html>
