@@ -41,7 +41,7 @@
   },
   "looks": {
     "slate": {
-      "about": "Cool grey. wp dashboard, traces, Atlas reports.",
+      "about": "Cool grey. The default.",
       "top": "#DCE1E8",
       "mid": "#BCC4CF",
       "foot": "#AEB7C3",
@@ -57,7 +57,7 @@
       "dark": "dusk"
     },
     "slate-night": {
-      "about": "slate in deep dark.",
+      "about": "slate at night.",
       "top": "#232736",
       "mid": "#0D0E13",
       "foot": "#07080B",
@@ -72,7 +72,7 @@
       "onFaint": "#9CA2B1"
     },
     "dusk": {
-      "about": "slate in the dark, as light as graphite. slate's dark partner.",
+      "about": "slate in the dark. slate's dark partner.",
       "top": "#4A5263",
       "mid": "#2F3542",
       "foot": "#232833",
@@ -102,7 +102,7 @@
       "onFaint": "#CDD3DC"
     },
     "mist": {
-      "about": "Pale grey. Mealy app.",
+      "about": "Pale grey.",
       "top": "rgb(250 251 252)",
       "mid": "rgb(229 232 235)",
       "foot": "rgb(212 216 222)",
@@ -118,7 +118,7 @@
       "dark": "graphite"
     },
     "haze": {
-      "about": "Paler grey. Mealy site.",
+      "about": "Paler grey.",
       "top": "rgb(248 249 251)",
       "mid": "rgb(236 239 243)",
       "foot": "rgb(226 230 235)",
@@ -135,7 +135,7 @@
       "dark": "graphite"
     },
     "frost": {
-      "about": "Near white with a blue cast. Tunatutor app.",
+      "about": "Near white with a blue cast.",
       "top": "hsl(220 18% 99%)",
       "mid": "hsl(215 22% 94%)",
       "foot": "hsl(214 21% 90%)",
@@ -151,7 +151,7 @@
       "dark": "abyss"
     },
     "snow": {
-      "about": "White. Tunatutor site.",
+      "about": "White.",
       "top": "hsl(0 0% 100%)",
       "mid": "hsl(216 24% 97.5%)",
       "foot": "hsl(216 24% 96%)",
@@ -167,7 +167,7 @@
       "dark": "abyss"
     },
     "abyss": {
-      "about": "Deep sea. Tunatutor at night.",
+      "about": "Deep sea.",
       "top": "hsl(196 52% 6.6%)",
       "mid": "hsl(196 52% 4.8%)",
       "foot": "hsl(196 52% 3.6%)",
@@ -182,7 +182,7 @@
       "onFaint": "hsl(196 12% 66%)"
     },
     "graphite": {
-      "about": "Warm dark grey. claude-annotate canvas.",
+      "about": "Warm dark grey.",
       "top": "#44443f",
       "mid": "#2c2c2a",
       "foot": "#1d1d1b",
