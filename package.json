@@ -1,0 +1,20 @@
+{
+  "name": "@petmakris/backdrop",
+  "version": "0.1.0",
+  "description": "A soft pool of light at the top of a ground and a fine grain over it: one stylesheet, named looks and strengths, the same values for JS and React Native.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "style": "dist/backdrop.css",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./backdrop.css": "./dist/backdrop.css",
+    "./backdrop.min.css": "./dist/backdrop.min.css",
+    "./presets.json": "./dist/presets.json"
+  },
+  "files": ["dist", "README.md"],
+  "sideEffects": ["*.css"],
+  "scripts": { "build": "node build.mjs", "test": "node build.mjs && node --test test/*.test.mjs" },
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/petmakris/backdrop.git" }
+}

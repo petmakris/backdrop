@@ -1,0 +1,39 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { tile, background, nativeGround, cdn, LOOKS } from "../dist/index.js";
+
+const css = readFileSync(new URL("../dist/backdrop.css", import.meta.url), "utf8");
+
+// The tiles the apps drew before the package, copied from wp-skills backdrop.css and lomem grain.css.
+const WP = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
+const WP_DARK = WP.replace("0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0", "0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .35 0");
+
+test("the slate grain is the wp tile, byte for byte", () => {
+  assert.equal(tile("medium", "dark"), WP);
+  assert.equal(tile("medium", "light"), WP_DARK);
+});
+
+test("bd alone is slate, and slate is the wp light", () => {
+  assert.match(css, /\.bd, \.bd-slate \{\n  --bd-top: #DCE1E8;\n  --bd-mid: #BCC4CF;\n  --bd-foot: #AEB7C3;/);
+  assert.match(css, /radial-gradient\(120% 80% at 50% -10%, var\(--bd-top\) 0%, var\(--bd-mid\) 55%, var\(--bd-foot\) 100%\)/);
+});
+
+test("a strength set on the element wins over the look and its dark partner", () => {
+  assert.ok(css.indexOf(".bd-strong {") > css.indexOf(".bd-graphite {"));
+  assert.match(css, /background-image: var\(--bd-grain, var\(--bd-grain-default\)\)/);
+});
+
+test("every light look with a dark partner switches under bd-themed", () => {
+  for (const [n, l] of Object.entries(LOOKS)) if (l.dark) assert.ok(css.includes(`:root[data-theme="dark"] .bd-themed.bd-${n}`), n);
+});
+
+test("the phone gets the Mealy app's light unchanged", () => {
+  assert.deepEqual(nativeGround("mist"), { backgroundColor: "rgb(229, 232, 235)",
+    experimental_backgroundImage: "radial-gradient(120% 80% at 50% -10%, rgb(250, 251, 252) 0%, rgb(229, 232, 235) 55%, rgb(212, 216, 222) 100%)" });
+});
+
+test("the CDN address is pinned to a version", () => {
+  assert.equal(cdn("0.1.0"), "https://cdn.jsdelivr.net/npm/@petmakris/backdrop@0.1.0/dist/backdrop.min.css");
+  assert.ok(background("slate").startsWith(tile("medium", "dark")));
+});
