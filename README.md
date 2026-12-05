@@ -1,25 +1,75 @@
-# @petmakris/backdrop
+<p align="center">
+  <a href="https://petmakris.github.io/backdrop/"><img src="https://raw.githubusercontent.com/petmakris/backdrop/main/media/hero.jpg" alt="backdrop: light from above and a fine grain" width="100%"></a>
+</p>
 
-A soft pool of light at the top of a ground, with a fine grain blended over it. One stylesheet, ten named looks, five strengths, and the same values for JavaScript and React Native.
+<p align="center">
+  <a href="https://www.npmjs.com/package/@petmakris/backdrop"><img src="https://img.shields.io/npm/v/@petmakris/backdrop?color=4A5263&label=npm" alt="npm version"></a>
+  <a href="https://www.jsdelivr.com/package/npm/@petmakris/backdrop"><img src="https://img.shields.io/jsdelivr/npm/hm/@petmakris/backdrop?color=4A5263" alt="jsDelivr"></a>
+  <img src="https://img.shields.io/bundlejs/size/@petmakris/backdrop?color=4A5263&label=js" alt="size">
+  <img src="https://img.shields.io/npm/l/@petmakris/backdrop?color=4A5263" alt="MIT">
+</p>
+
+<p align="center"><b><a href="https://petmakris.github.io/backdrop/">Try every look live →</a></b></p>
+
+A soft pool of light at the top of the page, and a fine grain blended over it. One class gives a page a surface instead of a flat fill. Ten looks, five grain strengths, a dark partner for each light look, and the same values for JavaScript and React Native.
 
 ```html
-<body class="bd bd-mist bd-themed">     <!-- a look, and it follows the dark scheme -->
-<div class="bd-card">…</div>            <!-- a white card on it -->
+<body class="bd">                          <!-- slate, the default -->
+<body class="bd bd-mist bd-themed">        <!-- pale grey, dark partner on dark pages -->
+<body class="bd bd-dusk bd-strong">        <!-- dusk, heavier grain -->
 ```
+
+## Ten looks
+
+<a href="https://petmakris.github.io/backdrop/"><img src="https://raw.githubusercontent.com/petmakris/backdrop/main/media/looks.jpg" alt="The ten looks: slate, slate-night, dusk, storm, mist, haze, frost, snow, abyss, graphite" width="100%"></a>
+
+## Install
+
+**In an app.** Install it and import the stylesheet once.
+
+```sh
+npm i @petmakris/backdrop
+```
+
+```js
+import "@petmakris/backdrop/backdrop.css";
+```
+
+**In a single HTML file.** Pin the version when the file is made, so it never changes under it. Link it, or paste the contents of `dist/backdrop.min.css` into a `<style>` so the file works offline.
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@petmakris/backdrop@0.1.0/dist/backdrop.min.css">
+```
+
+## Every class
 
 | Class | What it does |
 |---|---|
-| `bd` | the default look, slate |
-| `bd-slate` `bd-slate-night` `bd-dusk` `bd-storm` `bd-mist` `bd-haze` `bd-frost` `bd-snow` `bd-abyss` `bd-graphite` | a look |
-| `bd-plain` `bd-whisper` `bd-soft` `bd-medium` `bd-strong` | the grain's weight |
-| `bd-themed` | the look's dark partner when the page is dark |
-| `bd-scroll` | scrolls with the content instead of staying fixed |
-| `bd-card`, `bd-on`, `bd-on-faint` | a card, and text set straight on the ground |
+| `bd` | The default look, slate. |
+| `bd-slate` `bd-slate-night` `bd-dusk` `bd-storm` `bd-mist` `bd-haze` `bd-frost` `bd-snow` `bd-abyss` `bd-graphite` | A look by name. |
+| `bd-plain` `bd-whisper` `bd-soft` `bd-medium` `bd-strong` | The grain's weight, over any look. |
+| `bd-themed` | Turns into the look's dark partner when the page is dark: `data-theme="dark"` on `<html>`, or the system's dark scheme. |
+| `bd-scroll` | Scrolls with the content. By default the backdrop stays fixed to the window. |
+| `bd-card` | A card on the backdrop, with a hairline and a soft shadow in the look's colours. |
+| `bd-on` `bd-on-faint` | Text set straight on the backdrop. |
 
-An app that is always running installs it (`npm i @petmakris/backdrop`) and imports `@petmakris/backdrop/backdrop.css`.
+Make a look of your own by setting `--bd-top`, `--bd-mid` and `--bd-foot` on an element with `bd`.
 
-A file written once (a report, a trace, a deck) pins the version when it is made: it inlines `dist/backdrop.min.css` of that version, or links `https://cdn.jsdelivr.net/npm/@petmakris/backdrop@<version>/dist/backdrop.min.css`.
+## In code and on phones
 
-Code reads the same values: `background("slate")`, `nativeGround("mist")` for React Native, `cdn()`, and `dist/presets.json` for anything that is not JavaScript.
+```js
+import { background, nativeGround, tile, cdn, LOOKS } from "@petmakris/backdrop";
 
-Change a look in `src/presets.mjs`, then `npm test`; `gallery.html` shows them all.
+background("storm");      // the whole CSS background value: grain and light
+nativeGround("mist");     // a React Native style: the light, without the grain
+tile("strong", "light");  // a grain tile as a CSS url()
+cdn();                    // the pinned CDN address of this version
+```
+
+`@petmakris/backdrop/presets.json` holds the same values for anything that is not JavaScript.
+
+## Change a look
+
+Every value lives in `src/presets.mjs`. `npm test` builds `dist/` and checks it.
+
+MIT
