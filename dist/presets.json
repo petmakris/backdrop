@@ -2,7 +2,7 @@
   "name": "@petmakris/backdrop",
   "version": "0.2.0",
   "tile": 220,
-  "defaultLook": "slate",
+  "defaultLook": "mist",
   "strengths": {
     "whisper": {
       "dark": 0.2,
@@ -41,7 +41,7 @@
   },
   "looks": {
     "slate": {
-      "about": "Cool grey. The default.",
+      "about": "Cool grey.",
       "top": "#DCE1E8",
       "mid": "#BCC4CF",
       "foot": "#AEB7C3",
@@ -102,7 +102,7 @@
       "onFaint": "#CDD3DC"
     },
     "mist": {
-      "about": "Pale grey.",
+      "about": "Pale grey, soft grain. The default.",
       "top": "rgb(250 251 252)",
       "mid": "rgb(229 232 235)",
       "foot": "rgb(212 216 222)",
