@@ -48,6 +48,7 @@ import "@petmakris/backdrop/backdrop.css";
 | `bd` | The default look, slate. |
 | `bd-slate` `bd-slate-night` `bd-dusk` `bd-storm` `bd-mist` `bd-haze` `bd-frost` `bd-snow` `bd-abyss` `bd-graphite` | A look by name. |
 | `bd-plain` `bd-whisper` `bd-soft` `bd-medium` `bd-strong` | The grain's weight, over any look. |
+| `bd-even` | Even light: the look's own colour, flat, with the grain over it. No pool of light at the top. |
 | `bd-themed` | Turns into the look's dark partner when the page is dark: `data-theme="dark"` on `<html>`, or the system's dark scheme. |
 | `bd-scroll` | Scrolls with the content. By default the backdrop stays fixed to the window. |
 | `bd-card` | A card on the backdrop, with a hairline and a soft shadow in the look's colours. |
