@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { tile, background, nativeGround, cdn, LOOKS } from "../dist/index.js";
+import { tile, light, background, nativeGround, cdn, LOOKS } from "../dist/index.js";
 
 const css = readFileSync(new URL("../dist/backdrop.css", import.meta.url), "utf8");
 
@@ -36,4 +36,12 @@ test("the phone gets the Mealy app's light unchanged", () => {
 test("the CDN address is pinned to a version", () => {
   assert.equal(cdn("0.1.0"), "https://cdn.jsdelivr.net/npm/@petmakris/backdrop@0.1.0/dist/backdrop.min.css");
   assert.ok(background("slate").startsWith(tile("medium", "dark")));
+});
+
+test("bd-even swaps the pool of light for the look's flat colour and keeps the grain", () => {
+  assert.match(css, /\.bd-even \{ background-image: var\(--bd-grain, var\(--bd-grain-default\)\), linear-gradient\(var\(--bd-base\), var\(--bd-base\)\); \}/);
+  assert.ok(css.indexOf(".bd-even {") > css.indexOf("background-blend-mode"));
+  assert.equal(light("slate", true), "linear-gradient(#BCC4CF, #BCC4CF)");
+  assert.ok(background("haze", undefined, true).endsWith("linear-gradient(rgb(233 236 240), rgb(233 236 240))"));
+  assert.deepEqual(nativeGround("mist", true), { backgroundColor: "rgb(229, 232, 235)" });
 });

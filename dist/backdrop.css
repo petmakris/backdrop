@@ -218,6 +218,9 @@
 .bd-medium { --bd-grain: var(--bd-grain-medium); }
 .bd-strong { --bd-grain: var(--bd-grain-strong); }
 .bd-plain { --bd-grain: none; }
+/* Light: bd-even fills the ground with the look's own colour, with no pool of light, and keeps the grain.
+   It sets the image on the element itself, so a look nested inside keeps its own light. */
+.bd-even { background-image: var(--bd-grain, var(--bd-grain-default)), linear-gradient(var(--bd-base), var(--bd-base)); }
 /* Scrolls with the content instead of staying fixed to the window. */
 .bd-scroll { --bd-attach: scroll; }
 

@@ -6,15 +6,17 @@ export const STRENGTHS = data.strengths;
 export const DEFAULT_LOOK = data.defaultLook;
 /** The grain tile for a strength and ink, as a CSS url(). */
 export const tile = (strength = "medium", ink = "dark") => data.tiles[strength][ink];
-/** The light of a look, as a CSS radial-gradient. */
-export const light = (look = DEFAULT_LOOK) => { const l = data.looks[look];
+/** The light of a look, as a CSS radial-gradient. even: the look's own colour, flat, with no pool of light. */
+export const light = (look = DEFAULT_LOOK, even = false) => { const l = data.looks[look];
+  if (even) return `linear-gradient(${l.base || l.mid}, ${l.base || l.mid})`;
   return `radial-gradient(120% 80% at 50% -10%, ${l.top} 0%, ${l.mid} 55%, ${l.foot} 100%)`; };
 /** The whole background of a look as one CSS value (grain and light). */
-export const background = (look = DEFAULT_LOOK, strength) => { const l = data.looks[look];
-  return `${tile(strength || l.strength, l.ink)} 0 0 / 220px 220px, ${light(look)}`; };
-/** A React Native style: the light without the grain, which a phone cannot blend. */
-export const nativeGround = (look = DEFAULT_LOOK) => { const l = data.looks[look];
+export const background = (look = DEFAULT_LOOK, strength, even = false) => { const l = data.looks[look];
+  return `${tile(strength || l.strength, l.ink)} 0 0 / 220px 220px, ${light(look, even)}`; };
+/** A React Native style: the light without the grain, which a phone cannot blend. even: the flat colour alone. */
+export const nativeGround = (look = DEFAULT_LOOK, even = false) => { const l = data.looks[look];
   const commas = (v) => v.replace(/(rgb|hsl)\(([^)]+)\)/g, (m, f, a) => `${f}(${a.trim().split(/\s+/).join(", ")})`);
+  if (even) return { backgroundColor: commas(l.base || l.mid) };
   return { backgroundColor: commas(l.base || l.mid), experimental_backgroundImage: commas(light(look)) }; };
 /** The pinned CDN address of the stylesheet for this version (or another). */
 export const cdn = (version = data.version, file = "backdrop.min.css") => `https://cdn.jsdelivr.net/npm/${data.name}@${version}/dist/${file}`;
