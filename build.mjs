@@ -27,7 +27,9 @@ const lookVars = (l) => [
   `color-scheme: ${l.ink === "light" ? "dark" : "light"}`,
 ].join(";\n  ") + ";";
 
-const names = Object.keys(LOOKS);
+// The default look comes first: its block also answers to plain .bd, and a look named on the same
+// element (class="bd bd-dusk") must come later in the file to win over it at the same specificity.
+const names = [DEFAULT_LOOK, ...Object.keys(LOOKS).filter((n) => n !== DEFAULT_LOOK)];
 const sel = (n) => (n === DEFAULT_LOOK ? `.bd, .bd-${n}` : `.bd-${n}`);
 const themed = (n, scope) => (n === DEFAULT_LOOK ? [`.bd-themed.bd`, `.bd-themed.bd-${n}`] : [`.bd-themed.bd-${n}`])
   .map((s) => `${scope} ${s}`).join(", ");

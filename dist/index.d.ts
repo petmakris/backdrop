@@ -1,5 +1,5 @@
 export type Strength = "whisper" | "soft" | "medium" | "strong";
-export type LookName = "slate" | "slate-night" | "dusk" | "storm" | "mist" | "haze" | "frost" | "snow" | "abyss" | "graphite";
+export type LookName = "mist" | "slate" | "slate-night" | "dusk" | "storm" | "haze" | "frost" | "snow" | "abyss" | "graphite";
 export interface Look { about: string; top: string; mid: string; foot: string; base?: string; ink: "dark" | "light";
   strength: Strength; card: string; cardPaper: string; cardLine: string; edge: string; shadow: string; on: string; onFaint: string; dark?: LookName; }
 export declare const VERSION: string;
