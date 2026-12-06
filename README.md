@@ -11,12 +11,13 @@
 
 <p align="center"><b><a href="https://petmakris.github.io/backdrop/">Try every look live →</a></b></p>
 
-A soft pool of light at the top of the page, and a fine grain blended over it. One class gives a page a surface instead of a flat fill. Ten looks, five grain strengths, a dark partner for each light look, and the same values for JavaScript and React Native.
+A fine grain blended over an even ground, with a soft pool of light at the top on request. One class gives a page a surface instead of a flat fill. Ten looks, five grain strengths, a dark partner for each light look, and the same values for JavaScript and React Native.
 
 ```html
 <body class="bd">                          <!-- slate, the default -->
 <body class="bd bd-mist bd-themed">        <!-- pale grey, dark partner on dark pages -->
 <body class="bd bd-dusk bd-strong">        <!-- dusk, heavier grain -->
+<body class="bd bd-above">                 <!-- slate, lit from above -->
 ```
 
 ## Ten looks
@@ -38,7 +39,7 @@ import "@petmakris/backdrop/backdrop.css";
 **In a single HTML file.** Pin the version when the file is made, so it never changes under it. Link it, or paste the contents of `dist/backdrop.min.css` into a `<style>` so the file works offline.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@petmakris/backdrop@0.1.0/dist/backdrop.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@petmakris/backdrop@0.2.0/dist/backdrop.min.css">
 ```
 
 ## Every class
@@ -48,13 +49,13 @@ import "@petmakris/backdrop/backdrop.css";
 | `bd` | The default look, slate. |
 | `bd-slate` `bd-slate-night` `bd-dusk` `bd-storm` `bd-mist` `bd-haze` `bd-frost` `bd-snow` `bd-abyss` `bd-graphite` | A look by name. |
 | `bd-plain` `bd-whisper` `bd-soft` `bd-medium` `bd-strong` | The grain's weight, over any look. |
-| `bd-even` | Even light: the look's own colour, flat, with the grain over it. No pool of light at the top. |
+| `bd-above` | Light from above: a soft pool of light at the top. Without it the ground is even, the look's own colour under the grain. |
 | `bd-themed` | Turns into the look's dark partner when the page is dark: `data-theme="dark"` on `<html>`, or the system's dark scheme. |
 | `bd-scroll` | Scrolls with the content. By default the backdrop stays fixed to the window. |
 | `bd-card` | A card on the backdrop, with a hairline and a soft shadow in the look's colours. |
 | `bd-on` `bd-on-faint` | Text set straight on the backdrop. |
 
-Make a look of your own by setting `--bd-top`, `--bd-mid` and `--bd-foot` on an element with `bd`.
+Make a look of your own by setting `--bd-base` on an element with `bd`, and `--bd-top`, `--bd-mid` and `--bd-foot` for `bd-above`.
 
 ## In code and on phones
 

@@ -1,7 +1,7 @@
 {
   "name": "@petmakris/backdrop",
-  "version": "0.1.0",
-  "description": "A soft pool of light at the top of a ground and a fine grain over it: one stylesheet, named looks and strengths, the same values for JS and React Native.",
+  "version": "0.2.0",
+  "description": "A fine grain over an even ground, with light from above on request: one stylesheet, named looks and strengths, the same values for JS and React Native.",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

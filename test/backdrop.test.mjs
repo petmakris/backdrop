@@ -14,9 +14,14 @@ test("the slate grain is the wp tile, byte for byte", () => {
   assert.equal(tile("medium", "light"), WP_DARK);
 });
 
-test("bd alone is slate, and slate is the wp light", () => {
+test("bd alone is slate, even: the look's own colour flat under the grain", () => {
   assert.match(css, /\.bd, \.bd-slate \{\n  --bd-top: #DCE1E8;\n  --bd-mid: #BCC4CF;\n  --bd-foot: #AEB7C3;/);
-  assert.match(css, /radial-gradient\(120% 80% at 50% -10%, var\(--bd-top\) 0%, var\(--bd-mid\) 55%, var\(--bd-foot\) 100%\)/);
+  assert.match(css, /background-image: var\(--bd-grain, var\(--bd-grain-default\)\), linear-gradient\(var\(--bd-base\), var\(--bd-base\)\);/);
+});
+
+test("bd-above is the wp light, set on the element after the base rule", () => {
+  assert.match(css, /\.bd-above \{ background-image: var\(--bd-grain, var\(--bd-grain-default\)\), radial-gradient\(120% 80% at 50% -10%, var\(--bd-top\) 0%, var\(--bd-mid\) 55%, var\(--bd-foot\) 100%\); \}/);
+  assert.ok(css.indexOf(".bd-above {") > css.indexOf("background-blend-mode"));
 });
 
 test("a strength set on the element wins over the look and its dark partner", () => {
@@ -28,20 +33,19 @@ test("every light look with a dark partner switches under bd-themed", () => {
   for (const [n, l] of Object.entries(LOOKS)) if (l.dark) assert.ok(css.includes(`:root[data-theme="dark"] .bd-themed.bd-${n}`), n);
 });
 
-test("the phone gets the Mealy app's light unchanged", () => {
-  assert.deepEqual(nativeGround("mist"), { backgroundColor: "rgb(229, 232, 235)",
+test("the phone gets the flat colour, and the Mealy app's light with above", () => {
+  assert.deepEqual(nativeGround("mist"), { backgroundColor: "rgb(229, 232, 235)" });
+  assert.deepEqual(nativeGround("mist", true), { backgroundColor: "rgb(229, 232, 235)",
     experimental_backgroundImage: "radial-gradient(120% 80% at 50% -10%, rgb(250, 251, 252) 0%, rgb(229, 232, 235) 55%, rgb(212, 216, 222) 100%)" });
 });
 
 test("the CDN address is pinned to a version", () => {
-  assert.equal(cdn("0.1.0"), "https://cdn.jsdelivr.net/npm/@petmakris/backdrop@0.1.0/dist/backdrop.min.css");
+  assert.equal(cdn("0.2.0"), "https://cdn.jsdelivr.net/npm/@petmakris/backdrop@0.2.0/dist/backdrop.min.css");
   assert.ok(background("slate").startsWith(tile("medium", "dark")));
 });
 
-test("bd-even swaps the pool of light for the look's flat colour and keeps the grain", () => {
-  assert.match(css, /\.bd-even \{ background-image: var\(--bd-grain, var\(--bd-grain-default\)\), linear-gradient\(var\(--bd-base\), var\(--bd-base\)\); \}/);
-  assert.ok(css.indexOf(".bd-even {") > css.indexOf("background-blend-mode"));
-  assert.equal(light("slate", true), "linear-gradient(#BCC4CF, #BCC4CF)");
-  assert.ok(background("haze", undefined, true).endsWith("linear-gradient(rgb(233 236 240), rgb(233 236 240))"));
-  assert.deepEqual(nativeGround("mist", true), { backgroundColor: "rgb(229, 232, 235)" });
+test("light and background are flat by default, and lit from above on request", () => {
+  assert.equal(light("slate"), "linear-gradient(#BCC4CF, #BCC4CF)");
+  assert.ok(background("haze").endsWith("linear-gradient(rgb(233 236 240), rgb(233 236 240))"));
+  assert.ok(light("slate", true).startsWith("radial-gradient(120% 80% at 50% -10%, #DCE1E8"));
 });

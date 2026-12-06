@@ -32,9 +32,9 @@ const sel = (n) => (n === DEFAULT_LOOK ? `.bd, .bd-${n}` : `.bd-${n}`);
 const themed = (n, scope) => (n === DEFAULT_LOOK ? [`.bd-themed.bd`, `.bd-themed.bd-${n}`] : [`.bd-themed.bd-${n}`])
   .map((s) => `${scope} ${s}`).join(", ");
 
-let css = `/* ${NAME}: a soft pool of light at the top of a ground, and a fine grain blended soft-light over it.
+let css = `/* ${NAME}: a fine grain blended soft-light over an even ground, with a soft pool of light at the top on request (bd-above).
    Generated from src/presets.mjs by build.mjs. Use: class="bd" (the ${DEFAULT_LOOK} look), or a look by name
-   ("bd-mist"), with a strength ("bd-strong") and "bd-themed" to follow the dark scheme. A card on it: "bd-card". */
+   ("bd-mist"), with a strength ("bd-strong"), "bd-above" for light from above and "bd-themed" to follow the dark scheme. A card on it: "bd-card". */
 
 :root {
   ${S.flatMap((s) => ["dark", "light"].map((ink) => `--bd-tile-${s}-${ink}: ${tile(STRENGTHS[s][ink], ink)}`)).join(";\n  ")};
@@ -42,7 +42,7 @@ let css = `/* ${NAME}: a soft pool of light at the top of a ground, and a fine g
 
 ${names.map((n) => `.bd-${n}`).concat(".bd").join(", ")} {
   background-color: var(--bd-base);
-  background-image: var(--bd-grain, var(--bd-grain-default)), radial-gradient(120% 80% at 50% -10%, var(--bd-top) 0%, var(--bd-mid) 55%, var(--bd-foot) 100%);
+  background-image: var(--bd-grain, var(--bd-grain-default)), linear-gradient(var(--bd-base), var(--bd-base));
   background-size: ${TILE}px ${TILE}px, auto;
   background-blend-mode: soft-light, normal;
   background-attachment: var(--bd-attach, fixed);
@@ -53,9 +53,9 @@ ${names.map((n) => `${sel(n)} {\n  ${lookVars(LOOKS[n])}\n}`).join("\n")}
 /* Strength: the grain's weight, over any look. bd-plain draws the light alone. */
 ${S.map((s) => `.bd-${s} { --bd-grain: var(--bd-grain-${s}); }`).join("\n")}
 .bd-plain { --bd-grain: none; }
-/* Light: bd-even fills the ground with the look's own colour, with no pool of light, and keeps the grain.
-   It sets the image on the element itself, so a look nested inside keeps its own light. */
-.bd-even { background-image: var(--bd-grain, var(--bd-grain-default)), linear-gradient(var(--bd-base), var(--bd-base)); }
+/* Light: even by default, the look's own colour flat under the grain. bd-above adds a soft pool of light at the
+   top. It sets the image on the element itself, so a look nested inside keeps its own light. */
+.bd-above { background-image: var(--bd-grain, var(--bd-grain-default)), radial-gradient(120% 80% at 50% -10%, var(--bd-top) 0%, var(--bd-mid) 55%, var(--bd-foot) 100%); }
 /* Scrolls with the content instead of staying fixed to the window. */
 .bd-scroll { --bd-attach: scroll; }
 
@@ -95,18 +95,18 @@ export const STRENGTHS = data.strengths;
 export const DEFAULT_LOOK = data.defaultLook;
 /** The grain tile for a strength and ink, as a CSS url(). */
 export const tile = (strength = "medium", ink = "dark") => data.tiles[strength][ink];
-/** The light of a look, as a CSS radial-gradient. even: the look's own colour, flat, with no pool of light. */
-export const light = (look = DEFAULT_LOOK, even = false) => { const l = data.looks[look];
-  if (even) return \`linear-gradient(\${l.base || l.mid}, \${l.base || l.mid})\`;
+/** The light of a look: its own colour, flat. above: a soft pool of light at the top, as a radial-gradient. */
+export const light = (look = DEFAULT_LOOK, above = false) => { const l = data.looks[look];
+  if (!above) return \`linear-gradient(\${l.base || l.mid}, \${l.base || l.mid})\`;
   return \`radial-gradient(120% 80% at 50% -10%, \${l.top} 0%, \${l.mid} 55%, \${l.foot} 100%)\`; };
 /** The whole background of a look as one CSS value (grain and light). */
-export const background = (look = DEFAULT_LOOK, strength, even = false) => { const l = data.looks[look];
-  return \`\${tile(strength || l.strength, l.ink)} 0 0 / ${TILE}px ${TILE}px, \${light(look, even)}\`; };
-/** A React Native style: the light without the grain, which a phone cannot blend. even: the flat colour alone. */
-export const nativeGround = (look = DEFAULT_LOOK, even = false) => { const l = data.looks[look];
+export const background = (look = DEFAULT_LOOK, strength, above = false) => { const l = data.looks[look];
+  return \`\${tile(strength || l.strength, l.ink)} 0 0 / ${TILE}px ${TILE}px, \${light(look, above)}\`; };
+/** A React Native style: the ground without the grain, which a phone cannot blend. above: with the pool of light. */
+export const nativeGround = (look = DEFAULT_LOOK, above = false) => { const l = data.looks[look];
   const commas = (v) => v.replace(/(rgb|hsl)\\(([^)]+)\\)/g, (m, f, a) => \`\${f}(\${a.trim().split(/\\s+/).join(", ")})\`);
-  if (even) return { backgroundColor: commas(l.base || l.mid) };
-  return { backgroundColor: commas(l.base || l.mid), experimental_backgroundImage: commas(light(look)) }; };
+  if (!above) return { backgroundColor: commas(l.base || l.mid) };
+  return { backgroundColor: commas(l.base || l.mid), experimental_backgroundImage: commas(light(look, true)) }; };
 /** The pinned CDN address of the stylesheet for this version (or another). */
 export const cdn = (version = data.version, file = "backdrop.min.css") => \`https://cdn.jsdelivr.net/npm/\${data.name}@\${version}/dist/\${file}\`;
 `);
@@ -120,9 +120,9 @@ export declare const LOOKS: Record<LookName, Look>;
 export declare const STRENGTHS: Record<Strength, { dark: number; light: number }>;
 export declare const DEFAULT_LOOK: LookName;
 export declare function tile(strength?: Strength, ink?: "dark" | "light"): string;
-export declare function light(look?: LookName, even?: boolean): string;
-export declare function background(look?: LookName, strength?: Strength, even?: boolean): string;
-export declare function nativeGround(look?: LookName, even?: boolean): { backgroundColor: string; experimental_backgroundImage?: string };
+export declare function light(look?: LookName, above?: boolean): string;
+export declare function background(look?: LookName, strength?: Strength, above?: boolean): string;
+export declare function nativeGround(look?: LookName, above?: boolean): { backgroundColor: string; experimental_backgroundImage?: string };
 export declare function cdn(version?: string, file?: string): string;
 `);
 console.log(`built ${NAME}`);

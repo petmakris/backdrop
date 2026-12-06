@@ -1,5 +1,5 @@
-// The one source of every backdrop: a soft pool of light at the top of a ground, and a fine grain blended
-// soft-light over it. build.mjs writes dist/ from this file; nothing in dist/ is edited by hand.
+// The one source of every backdrop: an even ground with a fine grain blended soft-light over it, and a soft
+// pool of light at the top on request (bd-above). build.mjs writes dist/ from this file; nothing in dist/ is edited by hand.
 
 // The grain is an SVG noise tile. An SVG in a url() cannot read a CSS variable, so every strength and ink
 // is its own tile. Dark ink shows on a light ground, light ink on a dark one.

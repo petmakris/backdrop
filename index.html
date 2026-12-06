@@ -69,7 +69,7 @@
 <div class="wrap">
   <header class="hero">
     <h1>backdrop</h1>
-    <p>Light from above and a fine grain, in one class. You are looking at it.</p>
+    <p>A fine grain over an even ground, in one class. You are looking at it.</p>
 
     <div class="stage bd-card">
       <div class="row looks" id="looks"><span class="lbl">Look</span></div>
@@ -104,7 +104,7 @@
     </div>
     <div class="bd-card">
       <div class="head"><h3>In code and on phones</h3><button class="copy" data-copy="#u3">Copy</button></div>
-      <p>The same values as JavaScript. React Native gets the light without the grain.</p>
+      <p>The same values as JavaScript. React Native gets the ground without the grain.</p>
 <pre id="u3"><span class="k">import</span> { background, nativeGround } <span class="k">from</span> <span class="s">"@petmakris/backdrop"</span>;
 
 &lt;div style={{ background: background(<span class="s">"storm"</span>) }} /&gt;
@@ -118,12 +118,12 @@
       <tr><td><code>bd</code></td><td>The default look, slate.</td></tr>
       <tr><td><code>bd-slate</code> <code>bd-dusk</code> <code>bd-mist</code> …</td><td>A look by name. Ten of them, above.</td></tr>
       <tr><td><code>bd-plain</code> <code>bd-whisper</code> <code>bd-soft</code> <code>bd-medium</code> <code>bd-strong</code></td><td>The grain's weight, over any look.</td></tr>
-      <tr><td><code>bd-even</code></td><td>Even light: the look's own colour, flat, with the grain over it. No pool of light at the top.</td></tr>
+      <tr><td><code>bd-above</code></td><td>Light from above: a soft pool of light at the top. Without it the ground is even, the look's own colour under the grain.</td></tr>
       <tr><td><code>bd-themed</code></td><td>Turns into the look's dark partner when the page is dark: <code>data-theme="dark"</code>, or the system's dark scheme.</td></tr>
       <tr><td><code>bd-scroll</code></td><td>Scrolls with the content. By default the backdrop stays fixed to the window.</td></tr>
       <tr><td><code>bd-card</code></td><td>A card on the backdrop, with a hairline and a soft shadow in the look's colours.</td></tr>
       <tr><td><code>bd-on</code> <code>bd-on-faint</code></td><td>Text set straight on the backdrop, readable on every look.</td></tr>
-      <tr><td><code>--bd-top</code> <code>--bd-mid</code> <code>--bd-foot</code></td><td>The light's three stops, to make a look of your own.</td></tr>
+      <tr><td><code>--bd-base</code> <code>--bd-top</code> <code>--bd-mid</code> <code>--bd-foot</code></td><td>The ground's colour and the light's three stops, to make a look of your own.</td></tr>
     </table>
   </div>
 
@@ -138,13 +138,13 @@
 <script type="module">
   import { LOOKS, STRENGTHS, VERSION } from "./dist/index.js";
   const $ = (s) => document.querySelector(s);
-  const state = { look: "slate", even: false, strength: null, themed: false };
+  const state = { look: "slate", above: false, strength: null, themed: false };
   const COPY = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>`;
 
   function apply() {
     const cls = ["bd"];
     if (state.look !== "slate") cls.push(`bd-${state.look}`);
-    if (state.even) cls.push("bd-even");
+    if (state.above) cls.push("bd-above");
     if (state.strength) cls.push(`bd-${state.strength}`);
     if (state.themed) cls.push("bd-themed");
     document.body.className = cls.join(" ");
@@ -152,7 +152,7 @@
     $("#classes").textContent = `class="${cls.join(" ")}"`;
     document.querySelectorAll("[data-look]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.look === state.look));
     document.querySelectorAll("[data-strength]").forEach((b) => b.setAttribute("aria-pressed", (b.dataset.strength || null) === state.strength));
-    document.querySelectorAll("[data-even]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.even === "on") === String(state.even)));
+    document.querySelectorAll("[data-above]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.above === "on") === String(state.above)));
     document.querySelectorAll("[data-themed]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themed === "on") === String(state.themed)));
   }
 
@@ -160,7 +160,7 @@
     `<div class="swi"><button class="sw bd-${n} bd-scroll" data-look="${n}" title="bd-${n}" aria-label="${n}"></button><span>${n}</span></div>`).join(""));
   $("#strengths").insertAdjacentHTML("beforeend", [["", "look's own"], ...["plain", ...Object.keys(STRENGTHS)].map((s) => [s, s])].map(([v, t]) =>
     `<button class="pill" data-strength="${v}">${t}</button>`).join(""));
-  $("#lights").insertAdjacentHTML("beforeend", `<button class="pill" data-even="off">From above</button><button class="pill" data-even="on">Even</button>`);
+  $("#lights").insertAdjacentHTML("beforeend", `<button class="pill" data-above="off">Even</button><button class="pill" data-above="on">From above</button>`);
   $("#themes").insertAdjacentHTML("beforeend", `<button class="pill" data-themed="off">Off</button><button class="pill" data-themed="on">Show the dark partner</button>`);
   $("#tiles").innerHTML = Object.entries(LOOKS).map(([n, l]) =>
     `<button class="tile bd-${n} bd-scroll" data-look="${n}"><div><b>${n}</b><small>${l.about}</small></div><div class="bd-card"><code>bd-${n}</code></div></button>`).join("");
@@ -169,7 +169,7 @@
     const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.look) { state.look = b.dataset.look; if (b.classList.contains("tile")) scrollTo({ top: 0 }); }
     else if ("strength" in b.dataset) state.strength = b.dataset.strength || null;
-    else if (b.dataset.even) state.even = b.dataset.even === "on";
+    else if (b.dataset.above) state.above = b.dataset.above === "on";
     else if (b.dataset.themed) state.themed = b.dataset.themed === "on";
     else if (b.dataset.copy) {
       const t = $(b.dataset.copy).innerText.replace(/^# /, "");
