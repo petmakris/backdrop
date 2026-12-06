@@ -1,6 +1,6 @@
-/* @petmakris/backdrop@0.1.0: a soft pool of light at the top of a ground, and a fine grain blended soft-light over it.
+/* @petmakris/backdrop@0.2.0: a fine grain blended soft-light over an even ground, with a soft pool of light at the top on request (bd-above).
    Generated from src/presets.mjs by build.mjs. Use: class="bd" (the slate look), or a look by name
-   ("bd-mist"), with a strength ("bd-strong") and "bd-themed" to follow the dark scheme. A card on it: "bd-card". */
+   ("bd-mist"), with a strength ("bd-strong"), "bd-above" for light from above and "bd-themed" to follow the dark scheme. A card on it: "bd-card". */
 
 :root {
   --bd-tile-whisper-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -15,7 +15,7 @@
 
 .bd-slate, .bd-slate-night, .bd-dusk, .bd-storm, .bd-mist, .bd-haze, .bd-frost, .bd-snow, .bd-abyss, .bd-graphite, .bd {
   background-color: var(--bd-base);
-  background-image: var(--bd-grain, var(--bd-grain-default)), radial-gradient(120% 80% at 50% -10%, var(--bd-top) 0%, var(--bd-mid) 55%, var(--bd-foot) 100%);
+  background-image: var(--bd-grain, var(--bd-grain-default)), linear-gradient(var(--bd-base), var(--bd-base));
   background-size: 220px 220px, auto;
   background-blend-mode: soft-light, normal;
   background-attachment: var(--bd-attach, fixed);
@@ -218,9 +218,9 @@
 .bd-medium { --bd-grain: var(--bd-grain-medium); }
 .bd-strong { --bd-grain: var(--bd-grain-strong); }
 .bd-plain { --bd-grain: none; }
-/* Light: bd-even fills the ground with the look's own colour, with no pool of light, and keeps the grain.
-   It sets the image on the element itself, so a look nested inside keeps its own light. */
-.bd-even { background-image: var(--bd-grain, var(--bd-grain-default)), linear-gradient(var(--bd-base), var(--bd-base)); }
+/* Light: even by default, the look's own colour flat under the grain. bd-above adds a soft pool of light at the
+   top. It sets the image on the element itself, so a look nested inside keeps its own light. */
+.bd-above { background-image: var(--bd-grain, var(--bd-grain-default)), radial-gradient(120% 80% at 50% -10%, var(--bd-top) 0%, var(--bd-mid) 55%, var(--bd-foot) 100%); }
 /* Scrolls with the content instead of staying fixed to the window. */
 .bd-scroll { --bd-attach: scroll; }
 
