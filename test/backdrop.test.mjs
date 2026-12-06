@@ -50,3 +50,22 @@ test("light and background are flat by default, and lit from above on request", 
   assert.ok(background("haze").endsWith("linear-gradient(rgb(233 236 240), rgb(233 236 240))"));
   assert.ok(light("slate", true).startsWith("radial-gradient(120% 80% at 50% -10%, #DCE1E8"));
 });
+
+test("a named look wins over plain .bd on the same element", () => {
+  // class="bd bd-dusk": both selectors weigh one class, so the named look's block must come later
+  const def = css.indexOf(".bd, .bd-mist {");
+  assert.ok(def > 0, "the default block exists");
+  for (const n of Object.keys(LOOKS).filter((n) => n !== "mist")) {
+    const at = css.indexOf(`\n.bd-${n} {`);
+    assert.ok(at > def, `.bd-${n} comes after the default block`);
+  }
+});
+
+test("each look's block carries only its own text colours", () => {
+  for (const [n, l] of Object.entries(LOOKS)) {
+    const start = css.indexOf(n === "mist" ? ".bd, .bd-mist {" : `\n.bd-${n} {`);
+    const block = css.slice(start, css.indexOf("}", start));
+    assert.equal(block.split("--bd-on:").length - 1, 1, `${n} sets --bd-on once`);
+    assert.ok(block.includes(`--bd-on: ${l.on}`), `${n} uses its own --bd-on`);
+  }
+});
