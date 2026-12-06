@@ -6,6 +6,13 @@ export declare const VERSION: string;
 export declare const LOOKS: Record<LookName, Look>;
 export declare const STRENGTHS: Record<Strength, { dark: number; light: number }>;
 export declare const DEFAULT_LOOK: LookName;
+export type PresetId = "mist" | "mist-lit" | "haze" | "frost" | "snow" | "slate" | "slate-lit" | "storm" | "night" | "plain";
+export interface PresetHalf { look: LookName; strength: Strength | "plain"; above?: boolean; }
+export interface Preset { id: PresetId; name: string; about: string; light: PresetHalf; dark: PresetHalf; }
+export declare const PRESETS: Preset[];
+export declare const DEFAULT_PRESET: PresetId;
+export declare function presetClass(id?: PresetId): string;
+export declare function presetSwatch(id?: PresetId, dark?: boolean): string;
 export declare function tile(strength?: Strength, ink?: "dark" | "light"): string;
 export declare function light(look?: LookName, above?: boolean): string;
 export declare function background(look?: LookName, strength?: Strength, above?: boolean): string;

@@ -81,3 +81,31 @@ export const LOOKS = {
 };
 
 export const DEFAULT_LOOK = "mist";
+
+// Presets: one choice for an app's settings. Each is a pair, the ground for the light theme and its partner for the
+// dark theme, so a page shows one list of ten and never puts a dark ground under dark text. A preset is a look, a
+// grain strength ("plain" for none) and the light (even, or "above"). Use: class="bd bd-preset-<id>" on <body>;
+// it follows data-theme (and the system's dark scheme while data-theme is unset) by itself. The first is the default.
+export const PRESETS = [
+  { id: "mist", name: "Mist", about: "Pale grey with a soft grain. The default.",
+    light: { look: "mist", strength: "soft" }, dark: { look: "graphite", strength: "soft" } },
+  { id: "mist-lit", name: "Mist, lit", about: "Mist with a pool of light at the top.",
+    light: { look: "mist", strength: "soft", above: true }, dark: { look: "graphite", strength: "soft", above: true } },
+  { id: "haze", name: "Haze", about: "Paler grey, a faint grain.",
+    light: { look: "haze", strength: "whisper" }, dark: { look: "graphite", strength: "whisper" } },
+  { id: "frost", name: "Frost", about: "Near white with a blue cast; deep sea in the dark.",
+    light: { look: "frost", strength: "strong" }, dark: { look: "abyss", strength: "strong" } },
+  { id: "snow", name: "Snow", about: "White, lit from above; deep sea in the dark.",
+    light: { look: "snow", strength: "strong", above: true }, dark: { look: "abyss", strength: "strong", above: true } },
+  { id: "slate", name: "Slate", about: "Cool grey with a medium grain; dusk in the dark.",
+    light: { look: "slate", strength: "medium" }, dark: { look: "dusk", strength: "medium" } },
+  { id: "slate-lit", name: "Slate, lit", about: "Slate with a pool of light at the top.",
+    light: { look: "slate", strength: "medium", above: true }, dark: { look: "dusk", strength: "medium", above: true } },
+  { id: "storm", name: "Storm", about: "Slate with a soft grain; a lighter dusk in the dark.",
+    light: { look: "slate", strength: "soft" }, dark: { look: "storm", strength: "soft" } },
+  { id: "night", name: "Night", about: "Frost by day, slate at night.",
+    light: { look: "frost", strength: "soft" }, dark: { look: "slate-night", strength: "medium" } },
+  { id: "plain", name: "Plain", about: "Mist and graphite with no grain.",
+    light: { look: "mist", strength: "plain" }, dark: { look: "graphite", strength: "plain" } },
+];
+export const DEFAULT_PRESET = "mist";
