@@ -115,7 +115,7 @@
   <h2>Every class</h2>
   <div class="bd-card api">
     <table>
-      <tr><td><code>bd</code></td><td>The default look, slate.</td></tr>
+      <tr><td><code>bd</code></td><td>The default look, mist, with its soft grain.</td></tr>
       <tr><td><code>bd-slate</code> <code>bd-dusk</code> <code>bd-mist</code> …</td><td>A look by name. Ten of them, above.</td></tr>
       <tr><td><code>bd-plain</code> <code>bd-whisper</code> <code>bd-soft</code> <code>bd-medium</code> <code>bd-strong</code></td><td>The grain's weight, over any look.</td></tr>
       <tr><td><code>bd-above</code></td><td>Light from above: a soft pool of light at the top. Without it the ground is even, the look's own colour under the grain.</td></tr>
@@ -138,12 +138,12 @@
 <script type="module">
   import { LOOKS, STRENGTHS, VERSION } from "./dist/index.js";
   const $ = (s) => document.querySelector(s);
-  const state = { look: "slate", above: false, strength: null, themed: false };
+  const state = { look: "mist", above: false, strength: null, themed: false };
   const COPY = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>`;
 
   function apply() {
     const cls = ["bd"];
-    if (state.look !== "slate") cls.push(`bd-${state.look}`);
+    if (state.look !== "mist") cls.push(`bd-${state.look}`);
     if (state.above) cls.push("bd-above");
     if (state.strength) cls.push(`bd-${state.strength}`);
     if (state.themed) cls.push("bd-themed");

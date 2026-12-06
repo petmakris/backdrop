@@ -14,10 +14,10 @@
 A fine grain blended over an even ground, with a soft pool of light at the top on request. One class gives a page a surface instead of a flat fill. Ten looks, five grain strengths, a dark partner for each light look, and the same values for JavaScript and React Native.
 
 ```html
-<body class="bd">                          <!-- slate, the default -->
-<body class="bd bd-mist bd-themed">        <!-- pale grey, dark partner on dark pages -->
+<body class="bd">                          <!-- mist with soft grain, the default -->
+<body class="bd bd-themed">                 <!-- mist, dark partner on dark pages -->
 <body class="bd bd-dusk bd-strong">        <!-- dusk, heavier grain -->
-<body class="bd bd-above">                 <!-- slate, lit from above -->
+<body class="bd bd-above">                 <!-- mist, lit from above -->
 ```
 
 ## Ten looks
@@ -46,7 +46,7 @@ import "@petmakris/backdrop/backdrop.css";
 
 | Class | What it does |
 |---|---|
-| `bd` | The default look, slate. |
+| `bd` | The default look, mist, with its soft grain. |
 | `bd-slate` `bd-slate-night` `bd-dusk` `bd-storm` `bd-mist` `bd-haze` `bd-frost` `bd-snow` `bd-abyss` `bd-graphite` | A look by name. |
 | `bd-plain` `bd-whisper` `bd-soft` `bd-medium` `bd-strong` | The grain's weight, over any look. |
 | `bd-above` | Light from above: a soft pool of light at the top. Without it the ground is even, the look's own colour under the grain. |

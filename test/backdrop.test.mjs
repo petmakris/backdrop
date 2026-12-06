@@ -14,8 +14,9 @@ test("the slate grain is the wp tile, byte for byte", () => {
   assert.equal(tile("medium", "light"), WP_DARK);
 });
 
-test("bd alone is slate, even: the look's own colour flat under the grain", () => {
-  assert.match(css, /\.bd, \.bd-slate \{\n  --bd-top: #DCE1E8;\n  --bd-mid: #BCC4CF;\n  --bd-foot: #AEB7C3;/);
+test("bd alone is mist with its soft grain, even: the look's own colour flat under the grain", () => {
+  assert.match(css, /\.bd, \.bd-mist \{\n  --bd-top: rgb\(250 251 252\);\n  --bd-mid: rgb\(229 232 235\);\n  --bd-foot: rgb\(212 216 222\);/);
+  assert.match(css, /\.bd, \.bd-mist \{[^}]*--bd-grain-default: var\(--bd-grain-soft\);/);
   assert.match(css, /background-image: var\(--bd-grain, var\(--bd-grain-default\)\), linear-gradient\(var\(--bd-base\), var\(--bd-base\)\);/);
 });
 

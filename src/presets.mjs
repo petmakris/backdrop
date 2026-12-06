@@ -24,7 +24,7 @@ const LIGHT_CARD = {
 // The values are the ones the apps used before the package, unchanged.
 export const LOOKS = {
   slate: {
-    about: "Cool grey. The default.",
+    about: "Cool grey.",
     top: "#DCE1E8", mid: "#BCC4CF", foot: "#AEB7C3", ink: "dark", strength: "medium",
     ...LIGHT_CARD, dark: "dusk",
   },
@@ -47,7 +47,7 @@ export const LOOKS = {
     shadow: "0 1px 2px rgba(0, 0, 0, .3), 0 8px 18px rgba(0, 0, 0, .25)", on: "#E6EAF0", onFaint: "#CDD3DC",
   },
   mist: {
-    about: "Pale grey.",
+    about: "Pale grey, soft grain. The default.",
     top: "rgb(250 251 252)", mid: "rgb(229 232 235)", foot: "rgb(212 216 222)", ink: "dark", strength: "soft",
     ...LIGHT_CARD, dark: "graphite",
   },
@@ -80,4 +80,4 @@ export const LOOKS = {
   },
 };
 
-export const DEFAULT_LOOK = "slate";
+export const DEFAULT_LOOK = "mist";

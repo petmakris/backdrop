@@ -1,5 +1,5 @@
 /* @petmakris/backdrop@0.2.0: a fine grain blended soft-light over an even ground, with a soft pool of light at the top on request (bd-above).
-   Generated from src/presets.mjs by build.mjs. Use: class="bd" (the slate look), or a look by name
+   Generated from src/presets.mjs by build.mjs. Use: class="bd" (the mist look), or a look by name
    ("bd-mist"), with a strength ("bd-strong"), "bd-above" for light from above and "bd-themed" to follow the dark scheme. A card on it: "bd-card". */
 
 :root {
@@ -21,7 +21,7 @@
   background-attachment: var(--bd-attach, fixed);
 }
 
-.bd, .bd-slate {
+.bd-slate {
   --bd-top: #DCE1E8;
   --bd-mid: #BCC4CF;
   --bd-foot: #AEB7C3;
@@ -97,7 +97,7 @@
   --bd-on-faint: #CDD3DC;
   color-scheme: dark;
 }
-.bd-mist {
+.bd, .bd-mist {
   --bd-top: rgb(250 251 252);
   --bd-mid: rgb(229 232 235);
   --bd-foot: rgb(212 216 222);
@@ -226,7 +226,7 @@
 
 /* bd-themed: the look's dark partner when the page is dark (data-theme="dark", or the system's dark scheme
    while data-theme is unset). */
-:root[data-theme="dark"] .bd-themed.bd, :root[data-theme="dark"] .bd-themed.bd-slate {
+:root[data-theme="dark"] .bd-themed.bd-slate {
   --bd-top: #4A5263;
   --bd-mid: #2F3542;
   --bd-foot: #232833;
@@ -245,7 +245,7 @@
   --bd-on-faint: #B6BCC7;
   color-scheme: dark;
 }
-:root[data-theme="dark"] .bd-themed.bd-mist {
+:root[data-theme="dark"] .bd-themed.bd, :root[data-theme="dark"] .bd-themed.bd-mist {
   --bd-top: #44443f;
   --bd-mid: #2c2c2a;
   --bd-foot: #1d1d1b;
@@ -322,7 +322,7 @@
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
-:root:not([data-theme="light"]) .bd-themed.bd, :root:not([data-theme="light"]) .bd-themed.bd-slate {
+:root:not([data-theme="light"]) .bd-themed.bd-slate {
   --bd-top: #4A5263;
   --bd-mid: #2F3542;
   --bd-foot: #232833;
@@ -341,7 +341,7 @@
   --bd-on-faint: #B6BCC7;
   color-scheme: dark;
 }
-:root:not([data-theme="light"]) .bd-themed.bd-mist {
+:root:not([data-theme="light"]) .bd-themed.bd, :root:not([data-theme="light"]) .bd-themed.bd-mist {
   --bd-top: #44443f;
   --bd-mid: #2c2c2a;
   --bd-foot: #1d1d1b;
