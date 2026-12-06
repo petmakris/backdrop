@@ -20,6 +20,29 @@ A fine grain blended over an even ground, with a soft pool of light at the top o
 <body class="bd bd-above">                 <!-- mist, lit from above -->
 ```
 
+## Ten presets for a settings list
+
+An app that lets people choose a background needs one setting. Each preset is a pair: a ground for the light theme and its partner for the dark theme. That makes ten for light and ten for dark, and a dark ground never ends up under dark text.
+
+```html
+<body class="bd bd-preset-mist">            <!-- follows data-theme by itself -->
+```
+
+| Preset | Light theme | Dark theme |
+|---|---|---|
+| `mist` | mist, soft grain (the default) | graphite, soft grain |
+| `mist-lit` | mist, soft, light from above | graphite, soft, light from above |
+| `haze` | haze, faint grain | graphite, faint grain |
+| `frost` | frost, strong grain | abyss, strong grain |
+| `snow` | snow, strong, light from above | abyss, strong, light from above |
+| `slate` | slate, medium grain | dusk, medium grain |
+| `slate-lit` | slate, medium, light from above | dusk, medium, light from above |
+| `storm` | slate, soft grain | storm, soft grain |
+| `night` | frost, soft grain | slate-night, medium grain |
+| `plain` | mist, no grain | graphite, no grain |
+
+In code, `PRESETS` lists them with a name and a sentence each, `presetClass(id)` gives the classes for `<body>`, and `presetSwatch(id, dark)` gives a flat colour for the swatch in the list. `presets.json` holds the same list for code that cannot import a module.
+
 ## Ten looks
 
 <a href="https://petmakris.github.io/backdrop/"><img src="https://raw.githubusercontent.com/petmakris/backdrop/main/media/looks.jpg" alt="The ten looks: slate, slate-night, dusk, storm, mist, haze, frost, snow, abyss, graphite" width="100%"></a>

@@ -1,6 +1,6 @@
 {
   "name": "@petmakris/backdrop",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "A fine grain over an even ground, with light from above on request: one stylesheet, named looks and strengths, the same values for JS and React Native.",
   "type": "module",
   "main": "dist/index.js",

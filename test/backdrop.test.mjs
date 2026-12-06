@@ -69,3 +69,25 @@ test("each look's block carries only its own text colours", () => {
     assert.ok(block.includes(`--bd-on: ${l.on}`), `${n} uses its own --bd-on`);
   }
 });
+
+test("ten presets, each a light and a dark half, with the first as the default", async () => {
+  const { PRESETS, DEFAULT_PRESET, presetClass, presetSwatch } = await import("../dist/index.js");
+  assert.equal(PRESETS.length, 10);
+  assert.equal(DEFAULT_PRESET, PRESETS[0].id);
+  for (const p of PRESETS) {
+    assert.equal(LOOKS[p.light.look].ink, "dark", `${p.id}: the light half needs a light ground`);
+    assert.equal(LOOKS[p.dark.look].ink, "light", `${p.id}: the dark half needs a dark ground`);
+    assert.ok(css.includes(`.bd-preset-${p.id} {`), p.id);
+    assert.ok(css.includes(`:root[data-theme="dark"] .bd-preset-${p.id} {`), p.id);
+  }
+  assert.equal(presetClass("night"), "bd bd-preset-night");
+  assert.equal(presetClass("nonsense"), "bd bd-preset-mist");
+  assert.equal(presetSwatch("night", true), "#0D0E13");
+});
+
+test("a preset sets its grain and its light in full, and comes after the looks so it wins", () => {
+  assert.match(css, /\.bd-preset-plain \{[^}]*--bd-grain: none;/);
+  assert.match(css, /\.bd-preset-mist-lit \{[^}]*radial-gradient/);
+  assert.match(css, /\.bd-preset-mist \{[^}]*linear-gradient\(var\(--bd-base\), var\(--bd-base\)\)/);
+  assert.ok(css.indexOf(".bd-preset-mist {") > css.indexOf(".bd-above {"));
+});
