@@ -1,0 +1,29 @@
+name: publish
+
+# npm trusted publishing: a tag vX.Y.Z publishes that version to npmjs.org.
+# GitHub's OIDC token proves the workflow to npm, so no npm token and no security key are needed.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: The tag matches package.json
+        run: |
+          v=$(node -p "require('./package.json').version")
+          [ "v$v" = "$GITHUB_REF_NAME" ] || { echo "tag $GITHUB_REF_NAME is not v$v"; exit 1; }
+      - run: npm install -g npm@latest
+      - run: npm test
+      - run: npm publish
