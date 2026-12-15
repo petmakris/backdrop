@@ -1,3 +1,9 @@
+> **This repository is archived.** The tool is maintained in another repository since 15 December 2026, and its releases come from there.
+
+Install it from npm: `npm install @petmakris/backdrop`. The page is at https://petmakris.github.io/backdrop/.
+
+---
+
 <p align="center">
   <a href="https://petmakris.github.io/backdrop/"><img src="https://raw.githubusercontent.com/petmakris/backdrop/main/media/hero.jpg" alt="backdrop: light from above and a fine grain" width="100%"></a>
 </p>
